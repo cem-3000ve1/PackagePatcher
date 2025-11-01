@@ -37,6 +37,10 @@ link_directories(
 add_executable(${PROJECT_NAME}
 	app/io.c
 	app/main.c
+	app/ui.c
+	app/modules.c
+	app/utils.c
+	app/ctrl.c
 )
 
 add_dependencies(packagepatcher kplugin-stubs)
@@ -45,6 +49,25 @@ add_dependencies(packagepatcher kplugin.skprx-self)
 target_link_libraries(${PROJECT_NAME}
 	real_pkg_installer_helper_stub
 	taihen_stub
+	SceLibKernel_stub
+	SceIofilemgr_stub
+	SceAppMgr_stub
+	SceCtrl_stub
+	SceDisplay_stub
+	SceVshBridge_stub
+	SceShellSvc_stub
+	ScePower_stub
+	SceRegistryMgr_stub
+	vita2d
+	SceGxm_stub
+	SceSysmodule_stub
+	ScePgf_stub
+	SceCommonDialog_stub
+	SceTouch_stub
+	m
+	SceNpManager_stub
+	SceNpCommon_stub_weak
+	SceSblPostSsMgr_stub
 )
 
 vita_create_self(eboot.bin ${PROJECT_NAME} UNSAFE)
@@ -55,7 +78,9 @@ vita_create_vpk(${PROJECT_NAME}.vpk ${VITA_TITLEID} eboot.bin
   NAME ${VITA_APP_NAME}
 
   FILE ${CMAKE_CURRENT_BINARY_DIR}/kern/kplugin.skprx kplugin.skprx
-  
+  FILE app/kernel.skprx kernel.skprx
+  FILE app/user.suprx user.suprx
+  FILE app/eboot_patched.bin eboot_patched.bin
   FILE app/res/sce_sys/icon0.png sce_sys/icon0.png
   FILE app/res/sce_sys/pic0.png sce_sys/pic0.png
   FILE app/res/sce_sys/livearea/contents/bg.png sce_sys/livearea/contents/bg.png
