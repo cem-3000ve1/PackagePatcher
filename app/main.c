@@ -21,15 +21,14 @@ void save_settings() {
 }
 
 void vs0rw() {
-	int i;
+	int r;
 	void *buf = malloc(0x100);
-	psvDebugScreenInit();
-
-	for (i = 0; i < 15; i++) {
-		vshIoUmount(i * 0x100, 0, 0, 0); // id, force, unk2, unk3 (flags ?)
-		vshIoUmount(i * 0x100, 1, 0, 0);
-		_vshIoMount(i * 0x100, 0, 2, buf); 
-	}
+    memset(buf, 0, 0x100);
+	vshIoUmount(0x300, 0, 0, 0); 
+	vshIoUmount(0x300, 1, 0, 0);
+	r = _vshIoMount(0x300, 0, 2, buf);
+    psvDebugScreenPrintf("vs0 rw: 0x%X\n", r);
+    free(buf);
 }
 
 int main(const char* arguments) {
@@ -61,6 +60,7 @@ int main(const char* arguments) {
         if (key == SCE_CTRL_CROSS) {
                 switch (menu.selected) {
                     case 0:
+                        psvDebugScreenPrintf("Please Wait....");
                         vs0rw();
 						CopyFile("vs0:app/NPXS10031/eboot.bin", "vs0:app/NPXS10031/eboot2.bin");
 						sceIoRemove("vs0:app/NPXS10031/eboot.bin");
@@ -72,12 +72,15 @@ int main(const char* arguments) {
                         EnableDevPackages();
 						SetHost0PackageDir(G_APP_SETTINGS.PKG_INSTALL_LOCATION);
 						EnableFPkgInstallerQAF();
+                        sceKernelExitProcess(0);
                         needs_refresh = 1;
                         break;
                     case 2:
+                        psvDebugScreenPrintf("Please Wait....");
 						vs0rw();
                         sceIoRemove("vs0:app/NPXS10031/eboot.bin");
 						CopyFile("vs0:app/NPXS10031/eboot2.bin", "vs0:app/NPXS10031/eboot.bin");
+                        sceIoRemove("vs0:app/NPXS10031/eboot2.bin");
 						scePowerRequestColdReset();
                         needs_refresh = 1;
                         break;
