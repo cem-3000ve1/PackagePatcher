@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<livearea style="a1" format-ver="01.00" content-rev="1">
+	<livearea-background>
+		<image>bg.png</image>
+	</livearea-background>
+	<title color="#ffffff80"/>
+
+	<frame id="frame3">
+		<liveitem>
+			<text align="center" valign="center" origin="frame">
+				<str color="#ffffff" size="32" bold="on">PackagePatcher</str>
+			</text>
+		</liveitem>
+	</frame>
+
+</livearea>
+
